@@ -1,0 +1,4 @@
+*
+!target/
+target/*
+!target/lab-equipment-borrowing-1.1.0.jar

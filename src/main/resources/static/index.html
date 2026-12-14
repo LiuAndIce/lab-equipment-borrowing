@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>借点 · 校园实验室设备借用</title>
+  <link rel="stylesheet" href="/lab.css">
+  <script defer src="/lab.js"></script>
+</head>
+<body>
+  <header><strong><b>借</b> 借点 <small>LAB BORROW</small></strong><span id="identity">校园实验室设备借用</span><button id="logout" hidden>退出</button></header>
+  <main>
+    <section id="welcome">
+      <div class="poster">
+        <small>LABORATORY / EQUIPMENT</small>
+        <h1>把设备借给<br>下一次实验<span>。</span></h1>
+        <svg viewBox="0 0 480 142" aria-hidden="true">
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#84b6ac"/></pattern></defs>
+          <path fill="url(#grid)" d="M0 0H480V142H0Z"/>
+          <path d="M0 72H480" stroke="#fff" stroke-dasharray="2 6"/>
+          <path d="M0 72H50Q65 72 72 24T96 72T120 72T144 72T168 72T192 72T216 72T240 72T264 72T288 72T312 72T336 72T360 72T384 72Q390 113 400 72H480" stroke="#d9fa71" stroke-width="4" fill="none"/>
+          <circle cx="400" cy="72" r="7" fill="#ff9663"/>
+        </svg>
+        <p>查库存，借设备，按期归还。</p>
+      </div>
+      <form id="login" method="post">
+        <small>01 / SIGN IN</small><h2>登录工作台</h2>
+        <label>账号<input name="username" autocomplete="username" required maxlength="50" placeholder="请输入实验室账号"></label>
+        <label>密码<input type="password" name="password" autocomplete="current-password" required placeholder="请输入密码"></label>
+        <button>登录 →</button><p>请向实验室管理员领取账号和密码。</p>
+      </form>
+    </section>
+    <section id="desk" hidden>
+      <div class="row"><h2>设备台账</h2><span id="stock"></span></div>
+      <form id="filters" class="row"><input aria-label="搜索设备" name="keyword" placeholder="设备名称或资产编号"><select aria-label="状态" name="status"><option value="">全部状态</option><option value="AVAILABLE">正常</option><option value="MAINTENANCE">维护中</option><option value="SCRAPPED">已报废</option></select><button>查询</button></form>
+      <div id="equipment"></div>
+      <h2 id="heading">我的借用记录</h2><div id="records"></div>
+    </section>
+    <dialog id="loan"><form id="order"><h2 id="item"></h2><label>借用数量<input type="number" min="1" name="quantity" value="1" required></label><label>预计归还日期<input type="date" name="dueDate" required></label><label>用途<input name="purpose" maxlength="300" placeholder="例如，课程实验"></label><div class="row"><button type="button" id="cancel">取消</button><button>确认借用</button></div></form></dialog>
+    <div role="status" id="notice" hidden></div>
+  </main>
+  <footer>借点 · 实验室设备借用管理系统 <small>v1.1.0</small></footer>
+</body>
+</html>

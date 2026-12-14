@@ -1,0 +1,16 @@
+target/
+.idea/
+*.iml
+*.log
+application-local.yml
+.env*
+accounts.txt
+*.pem
+*.bak
+initial.sql
+*.credential.xml
+*.docx
+docs/小组分工表.md
+docs/课程设计报告.md
+docs/AI辅助使用说明.md
+docs/release-notes-v1.0.0.md

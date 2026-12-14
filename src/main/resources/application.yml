@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: lab-equipment-borrowing
+  profiles:
+    active: dev
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: cn.group15.labborrow.entity
+  configuration:
+    map-underscore-to-camel-case: true
+server:
+  port: 8080
+  servlet:
+    session:
+      tracking-modes: cookie
+      timeout: 30m
+      cookie:
+        name: LABSESSION
+        http-only: true
+        same-site: strict

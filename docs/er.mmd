@@ -1,0 +1,39 @@
+erDiagram
+    SYS_USER ||--o{ BORROW_RECORD : "发起"
+    LAB_ROOM ||--o{ EQUIPMENT : "存放"
+    EQUIPMENT ||--o{ BORROW_RECORD : "产生"
+    SYS_USER {
+        bigint id PK
+        varchar username UK
+        varchar password
+        varchar real_name
+        varchar role
+        boolean enabled
+    }
+    LAB_ROOM {
+        bigint id PK
+        varchar room_no UK
+        varchar name
+        varchar location
+        int capacity
+        boolean enabled
+    }
+    EQUIPMENT {
+        bigint id PK
+        varchar asset_no PK
+        varchar equipment_name
+        varchar category
+        bigint room_id FK
+        int total_quantity
+        int available_quantity
+        varchar status
+    }
+    BORROW_RECORD {
+        bigint id PK
+        bigint equipment_id FK
+        bigint borrower_id FK
+        int quantity
+        date due_date
+        datetime returned_at
+        varchar status
+    }

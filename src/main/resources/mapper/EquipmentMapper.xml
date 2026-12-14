@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.group15.labborrow.mapper.EquipmentMapper">
+    <resultMap id="EquipmentDetailMap" type="Equipment">
+        <id property="id" column="id"/>
+        <result property="assetNo" column="asset_no"/>
+        <result property="name" column="equipment_name"/>
+        <result property="category" column="category"/>
+        <result property="roomId" column="room_id"/>
+        <result property="totalQuantity" column="total_quantity"/>
+        <result property="availableQuantity" column="available_quantity"/>
+        <result property="status" column="status"/>
+        <result property="description" column="description"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+        <association property="room" javaType="LabRoom">
+            <id property="id" column="room_id"/>
+            <result property="roomNo" column="room_no"/>
+            <result property="name" column="room_name"/>
+            <result property="location" column="location"/>
+            <result property="capacity" column="capacity"/>
+            <result property="enabled" column="room_enabled"/>
+        </association>
+    </resultMap>
+    <select id="findByCondition" resultMap="EquipmentDetailMap">
+        SELECT e.id, e.asset_no, e.equipment_name, e.category, e.room_id, e.total_quantity,
+               e.available_quantity, e.status, e.description, e.created_at, e.updated_at,
+               r.room_no, r.name AS room_name, r.location, r.capacity, r.enabled AS room_enabled
+        FROM equipment e LEFT JOIN lab_room r ON e.room_id = r.id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (asset_no LIKE CONCAT('%', #{keyword}, '%') OR equipment_name LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="roomId != null">AND room_id = #{roomId}</if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+        </where>
+        ORDER BY e.id DESC
+    </select>
+    <select id="findDetailById" resultMap="EquipmentDetailMap">
+        SELECT e.id, e.asset_no, e.equipment_name, e.category, e.room_id, e.total_quantity,
+               e.available_quantity, e.status, e.description, e.created_at, e.updated_at,
+               r.room_no, r.name AS room_name, r.location, r.capacity, r.enabled AS room_enabled
+        FROM equipment e LEFT JOIN lab_room r ON e.room_id = r.id WHERE e.id = #{id}
+    </select>
+    <select id="findByIdForUpdate" resultType="Equipment">
+        SELECT id, asset_no, equipment_name, category, room_id, total_quantity, available_quantity,
+               status, description, created_at, updated_at FROM equipment WHERE id = #{id} FOR UPDATE
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO equipment(asset_no, equipment_name, category, room_id, total_quantity,
+                              available_quantity, status, description)
+        VALUES(#{assetNo}, #{name}, #{category}, #{roomId}, #{totalQuantity}, #{availableQuantity}, #{status}, #{description})
+    </insert>
+    <update id="update">
+        UPDATE equipment SET asset_no=#{assetNo}, equipment_name=#{name}, category=#{category}, room_id=#{roomId},
+            total_quantity=#{totalQuantity}, available_quantity=#{availableQuantity}, status=#{status}, description=#{description}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById">DELETE FROM equipment WHERE id = #{id}</delete>
+    <update id="decreaseAvailable">
+        UPDATE equipment SET available_quantity = available_quantity - #{quantity}
+        WHERE id = #{id} AND available_quantity >= #{quantity}
+    </update>
+    <update id="increaseAvailable">
+        UPDATE equipment SET available_quantity = available_quantity + #{quantity}
+        WHERE id = #{id} AND available_quantity + #{quantity} &lt;= total_quantity
+    </update>
+</mapper>

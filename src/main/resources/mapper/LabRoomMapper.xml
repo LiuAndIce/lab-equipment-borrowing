@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.group15.labborrow.mapper.LabRoomMapper">
+    <select id="findAll" resultType="LabRoom">
+        SELECT id, room_no, name, location, capacity, enabled FROM lab_room WHERE enabled = 1 ORDER BY room_no
+    </select>
+    <select id="findById" resultType="LabRoom">
+        SELECT id, room_no, name, location, capacity, enabled FROM lab_room WHERE id = #{id}
+    </select>
+</mapper>

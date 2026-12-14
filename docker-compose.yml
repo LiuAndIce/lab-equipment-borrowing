@@ -1,0 +1,28 @@
+services:
+  lab-borrow:
+    build: .
+    image: lab-borrow:1.1.0
+    container_name: lab-borrow
+    restart: unless-stopped
+    mem_limit: 208m
+    memswap_limit: 288m
+    cpus: 0.75
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: 5m
+        max-file: "2"
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/lab_borrow?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+      DB_USERNAME: lab_borrow_app
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      JAVA_TOOL_OPTIONS: -Xms24m -Xmx80m -Xss512k -XX:+UseSerialGC -XX:ActiveProcessorCount=1 -XX:TieredStopAtLevel=1 -Duser.timezone=Asia/Shanghai
+      SERVER_PORT: 8080
+    ports:
+      - "127.0.0.1:18097:8080"
+    networks:
+      - mysql_default
+networks:
+  mysql_default:
+    external: true
